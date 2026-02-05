@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jean-Kénel Dessources | Portfolio</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #0ea5e9; /* Sky Blue */
+            --secondary-color: #6366f1; /* Indigo */
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-light: #f8fafc;
+            --text-gray: #94a3b8;
+            --gradient: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background-color: rgba(15,23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--text-light) !important;
+        }
+
+        .navbar-brand span { color: var(--primary-color); }
+
+        .nav-link {
+            color: var(--text-gray) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active { color: var(--primary-color) !important; }
+
+        .lang-btn {
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 20px;
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            background: transparent;
+            transition: all 0.3s;
+        }
+
+        .lang-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.1), transparent),
+                        radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.1), transparent);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .btn-custom {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary-custom {
+            background: var(--gradient);
+            border: none;
+            color: white;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.6);
+            color: white;
+        }
+
+        .btn-outline-custom {
+            border: 2px solid rgba(255,255,255,0.2);
+            color: var(--text-light);
+            background: transparent;
+        }
+
+        .btn-outline-custom:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        /* --- Cards & Sections --- */
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .custom-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            height: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .custom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-color: rgba(14, 165, 233, 0.3);
+        }
+
+        /* --- Skills --- */
+        .skill-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.05);
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin: 5px;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .skill-badge:hover {
+            background: rgba(14, 165, 233, 0.1);
+            color: var(--primary-color);
+            border-color: rgba(14, 165, 233, 0.3);
+        }
+
+        /* --- Timeline (Experience) --- */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: rgba(255,255,255,0.1);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            opacity: 0; /* Hidden initially for animation */
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item.left { left: 0; text-align: right; }
+        .timeline-item.right { left: 50%; }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--bg-dark);
+            border: 4px solid var(--primary-color);
+            border-radius: 50%;
+            position: absolute;
+            top: 20px;
+            right: -10px;
+            z-index: 1;
+        }
+
+        .timeline-item.right .timeline-dot { left: -10px; }
+
+        .timeline-content p {
+            color: var(--text-gray);
+            margin-bottom: 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .timeline-date {
+            display: block;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timeline-role { font-size: 1.25rem; font-weight: 700; margin-bottom: 5px; }
+        .timeline-company { color: var(--secondary-color); font-style: italic; margin-bottom: 15px; display: block; font-size: 0.95rem; }
+
+        /* --- Education & Certs --- */
+        .edu-item {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 1.5rem;
+        }
+        .edu-item:last-child { border-bottom: none; }
+        .edu-year { color: var(--primary-color); font-weight: 600; font-size: 0.9rem; display: block; margin-bottom: 5px; }
+        .cert-desc { font-size: 0.95rem; color: var(--text-gray); line-height: 1.6; margin-top: 10px; }
+
+        /* --- Footer --- */
+        footer {
+            background: #0b1120;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+
+        .social-link {
+            color: var(--text-gray);
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+        .social-link:hover { color: var(--primary-color); }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; text-align: left; }
+            .timeline-item.left { text-align: left; }
+            .timeline-item.right { left: 0; }
+            .timeline-dot { left: 22px; right: auto; }
+            .timeline-item.right .timeline-dot { left: 22px; }
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#">Jean-Kénel<span>.Dessources</span></a>
+            <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#about" data-i18n="nav-about">À Propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills" data-i18n="nav-skills">Compétences</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience" data-i18n="nav-exp">Expérience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education" data-i18n="nav-edu">Formation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="nav-contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button class="lang-btn" onclick="toggleLanguage()">EN</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="container text-center">
+            <h1 class="hero-title" data-i18n="hero-title">Ingénieur TI & Développeur</h1>
+            <h2 class="hero-subtitle" data-i18n="hero-subtitle">Spécialiste Données, Web & IA</h2>
+            <p class="hero-desc" data-i18n="hero-desc">
+                Plus de 5 ans d'expérience en enseignement TI, développement web et gestion de données. Passionné par l'IA Générative et l'innovation technologique.
+            </p>
+            <div class="mt-4">
+                <a href="#experience" class="btn btn-primary-custom btn-custom me-3" data-i18n="btn-exp">Voir mon parcours</a>
+                <a href="#contact" class="btn btn-outline-custom btn-custom" data-i18n="btn-contact">Me contacter</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <h2 class="section-title" data-i18n="section-about">À propos de moi</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="custom-card h-100">
+                        <h4 class="mb-3" data-i18n="about-title">Profil Professionnel</h4>
+                        <p data-i18n="about-p1">
+                            Basé à Montréal, je suis un professionnel de la tech trilingue avec plus de 5 ans d'expérience. Je combine une expertise solide en développement et analyse de données avec une forte capacité pédagogique, ayant formé et accompagné plus de 500 étudiants.
+                        </p>
+                        <p data-i18n="about-p2">
+                            Mon parcours hybride couvre l'administration de parcs informatiques, le développement d'applications et l'intelligence artificielle. Actuellement, je me spécialise en Machine Learning et IA Générative, tout en déployant des projets éducatifs innovants.
+                        </p>
+                        <p class="mt-3">
+                            <span class="badge bg-primary bg-opacity-10 text-primary me-2">Trilingue (FR/EN/CR)</span>
+                            <span class="badge bg-primary bg-opacity-10 text-primary">Autonome & Rigoureux</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="custom-card text-center py-4">
+                                <i class="fas fa-chalkboard-teacher fa-2x mb-3" style="color:var(--primary-color)"></i>
+                                <h5 data-i18n="card-teach">Enseignement</h5>
+                                <p class="small text-light" data-i18n="card-teach-desc">+5 Ans d'expérience</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="custom-card text-center py-4">
+                                <i class="fas fa-laptop-code fa-2x mb-3" style="color:var(--secondary-color)"></i>
+                                <h5 data-i18n="card-dev">Développement</h5>
+                                <p class="small text-light" data-i18n="card-dev-desc">Full Stack Web & Desktop</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="custom-card text-center py-4">
+                                <i class="fas fa-database fa-2x mb-3" style="color:var(--primary-color)"></i>
+                                <h5 data-i18n="card-data">Data & IA</h5>
+                                <p class="small text-light" data-i18n="card-data-desc">Python, SQL, Machine Learning</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="custom-card text-center py-4">
+                                <i class="fas fa-server fa-2x mb-3" style="color:var(--secondary-color)"></i>
+                                <h5 data-i18n="card-sys">Système IT</h5>
+                                <p class="small text-light" data-i18n="card-sys-desc">Admin Réseau & Support</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-padding" style="background-color: #162032;">
+        <div class="container">
+            <h2 class="section-title" data-i18n="section-skills">Compétences Techniques</h2>
+            
+            <div class="row g-4">
+                <!-- Languages -->
+                <div class="col-md-4">
+                    <div class="custom-card">
+                        <h5 class="mb-3"><i class="fas fa-code me-2 text-info"></i><span data-i18n="skill-lang">Langages</span></h5>
+                        <div>
+                            <span class="skill-badge">Python (Pandas, Numpy)</span>
+                            <span class="skill-badge">Java</span>
+                            <span class="skill-badge">C#</span>
+                            <span class="skill-badge">JavaScript</span>
+                            <span class="skill-badge">PHP</span>
+                            <span class="skill-badge">SQL</span>
+                            <span class="skill-badge">Ruby</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frameworks & Web -->
+                <div class="col-md-4">
+                    <div class="custom-card">
+                        <h5 class="mb-3"><i class="fas fa-layer-group me-2 text-info"></i><span data-i18n="skill-fw">Frameworks & Web</span></h5>
+                        <div>
+                            <span class="skill-badge">Django</span>
+                            <span class="skill-badge">Flask</span>
+                            <span class="skill-badge">Laravel</span>
+                            <span class="skill-badge">Ruby on Rails</span>
+                            <span class="skill-badge">Next.js</span>
+                            <span class="skill-badge">HTML/CSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data & AI -->
+                <div class="col-md-4">
+                    <div class="custom-card">
+                        <h5 class="mb-3"><i class="fas fa-brain me-2 text-info"></i><span data-i18n="skill-ai">Data & IA</span></h5>
+                        <div>
+                            <span class="skill-badge">Machine Learning</span>
+                            <span class="skill-badge">Deep Learning</span>
+                            <span class="skill-badge">IA Générative (NLP)</span>
+                            <span class="skill-badge">Power BI</span>
+                            <span class="skill-badge">IBM Cognos</span>
+                            <span class="skill-badge">Jupyter Notebooks</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools & System -->
+                <div class="col-md-6 mt-4">
+                    <div class="custom-card">
+                        <h5 class="mb-3"><i class="fas fa-tools me-2 text-info"></i><span data-i18n="skill-tools">Outils & Systèmes</span></h5>
+                        <div>
+                            <span class="skill-badge">Windows Server / 11</span>
+                            <span class="skill-badge">Linux / Unix</span>
+                            <span class="skill-badge">MacOS</span>
+                            <span class="skill-badge">MS 365 (Excel, PPT)</span>
+                            <span class="skill-badge">Git / GitHub</span>
+                            <span class="skill-badge">Agile / Scrum</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="col-md-6 mt-4">
+                    <div class="custom-card">
+                        <h5 class="mb-3"><i class="fas fa-users me-2 text-info"></i><span data-i18n="skill-soft">Soft Skills</span></h5>
+                        <div>
+                            <span class="skill-badge">Pédagogie</span>
+                            <span class="skill-badge">Leadership</span>
+                            <span class="skill-badge">Résolution de Problèmes</span>
+                            <span class="skill-badge">Adaptabilité</span>
+                            <span class="skill-badge">Gestion de Projet</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section-padding">
+        <div class="container">
+            <h2 class="section-title" data-i18n="section-exp">Expériences Professionnelles</h2>
+            <div class="timeline">
+                
+                <!-- Job 1 -->
+                <div class="timeline-item left">
+                    <div class="timeline-dot"></div>
+                    <div class="custom-card">
+                        <span class="timeline-date">Janvier 2024 – À ce jour</span>
+                        <div class="timeline-role" data-i18n="job1-role">Chargé de cours</div>
+                        <span class="timeline-company">ISTEAH | Port-au-Prince</span>
+                        <p data-i18n="job1-desc">
+                            J'enseigne la programmation web et les systèmes d'exploitation à plus de 60 étudiants. Je conçois des cours pratiques en Python/Django et Windows/Linux, et j'ai structuré plus de 35 heures de contenu interactif sur Moodle.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="timeline-item right">
+                    <div class="timeline-dot"></div>
+                    <div class="custom-card">
+                        <span class="timeline-date">Août 2024 – Fév. 2025</span>
+                        <div class="timeline-role" data-i18n="job2-role">Stagiaire Recherche (LLMs)</div>
+                        <span class="timeline-company">Polytechnique, SWAT Lab | Montréal</span>
+                        <p data-i18n="job2-desc">
+                            Benchmarking avancé de 10+ modèles (Google Colab, Kaggle). J'ai généré plus de 500 tâches complexes pour évaluer la robustesse et les biais des LLMs.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Job 3 -->
+                <div class="timeline-item left">
+                    <div class="timeline-dot"></div>
+                    <div class="custom-card">
+                        <span class="timeline-date">Janvier 2019 – À ce jour</span>
+                        <div class="timeline-role" data-i18n="job3-role">Enseignant Programmation & Anglais</div>
+                        <span class="timeline-company">Univ. Espoir | Haïti</span>
+                        <p data-i18n="job3-desc">
+                            Accompagnement de 500+ apprenants en programmation (HTML, JS, Java, Python). Conception de cours d'anglais et supports interactifs sur Blackboard/Moodle.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Job 4 -->
+                <div class="timeline-item right">
+                    <div class="timeline-dot"></div>
+                    <div class="custom-card">
+                        <span class="timeline-date">Janvier 2022 – Juil. 2024</span>
+                        <div class="timeline-role" data-i18n="job4-role">Assistant Base de Données</div>
+                        <span class="timeline-company">Univ. Espoir | Haïti</span>
+                        <p data-i18n="job4-desc">
+                            Gestion de BDD MS SQL Server et production de rapports académiques. J'ai assuré l'intégrité des données lors des migrations et intégré les BDD aux applications web institutionnelles.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Job 5 -->
+                <div class="timeline-item left">
+                    <div class="timeline-dot"></div>
+                    <div class="custom-card">
+                        <span class="timeline-date">Nov. 2019 – Juil. 2024</span>
+                        <div class="timeline-role" data-i18n="job5-role">Technicien Informatique</div>
+                        <span class="timeline-company">Univ. Espoir | Haïti</span>
+                        <p data-i18n="job5-desc">
+                            Gestion de 150+ postes et 300+ comptes AD. Administration de BDD (20Go+), optimisation des requêtes et sauvegardes. Mise en place de procédures de sécurité et formation du personnel.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Job 6 -->
+                <div class="timeline-item right">
+                    <div class="timeline-dot"></div>
+                    <div class="custom-card">
+                        <span class="timeline-date">Oct. 2018 – Nov. 2019</span>
+                        <div class="timeline-role" data-i18n="job6-role">Développeur Web & Desktop</div>
+                        <span class="timeline-company">Noukòd/InnovEd | Haïti</span>
+                        <p data-i18n="job6-desc">
+                            Surveillance réseau et support N1. Diagnostic matériel/logiciel et escalade des incidents critiques pour assurer la stabilité des services IT.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education" class="section-padding" style="background-color: #162032;">
+        <div class="container">
+            <h2 class="section-title" data-i18n="section-edu">Formation & Certifications</h2>
+            <div class="row g-4">
+                
+                <!-- Diplômes -->
+                <div class="col-lg-6">
+                    <div class="custom-card">
+                        <h4 class="mb-4 border-bottom pb-2"><i class="fas fa-graduation-cap me-2 text-info"></i><span data-i18n="edu-diplomas">Diplômes</span></h4>
+                        
+                        <div class="edu-item">
+                            <div class="edu-year">2020 – 2024</div>
+                            <h6>Maîtrise en Génie Informatique et TI</h6>
+                            <small class="text-light">ISTEAH | Haïti</small>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-year">2020 – 2022</div>
+                            <h6>DESS en Technologies de l’Information</h6>
+                            <small class="text-light">ISTEAH | Haïti</small>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-year">2013 – 2017</div>
+                            <h6>Baccalauréat en Science Informatique</h6>
+                            <small class="text-light">University of the People | USA</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certifications (Concise & Professional) -->
+                <div class="col-lg-6">
+                    <div class="custom-card">
+                        <h4 class="mb-4 border-bottom pb-2"><i class="fas fa-certificate me-2 text-info"></i><span data-i18n="cert-title">Certifications</span></h4>
+                        
+                        <div class="edu-item">
+                            <div class="edu-year">Prévu Janvier 2026</div>
+                            <h6>Microsoft Azure AI Fundamentals (AI-900)</h6>
+                            <p class="cert-desc" data-i18n="cert-azure-desc">
+                                Certification validant la maîtrise des fondamentaux de l'IA (ML, Deep Learning). Compétence dans l'utilisation des services Azure Cognitive et Machine Learning pour concevoir des solutions intelligentes et éthiques.
+                            </p>
+                        </div>
+
+                        <div class="edu-item">
+                            <div class="edu-year">Prévu Mars 2026</div>
+                            <h6>IBM Data Analyst Professional Certificate</h6>
+                            <p class="cert-desc" data-i18n="cert-ibm-desc">
+                                Certification attestant de la maîtrise du cycle de vie des données. Expertise en analyse statistique, Python, SQL et visualisation interactive (Cognos, Excel) pour transformer la donnée en insights exploitables.
+                            </p>
+                        </div>
+
+                        <div class="edu-item">
+                            <div class="edu-year">Prévu Mars 2026</div>
+                            <h6>Programme Data Science Lab</h6>
+                            <p class="cert-desc" data-i18n="cert-npower-desc">
+                                Formation par projets concrets pour consolider les compétences en manipulation, modélisation et communication des données avancées.
+                            </p>
+                        </div>
+
+                        <div class="edu-item">
+                            <div class="edu-year">2024 – 2026</div>
+                            <h6>Programme Analyste de Données</h6>
+                            <small class="text-light">NPower Canada | Montréal</small>
+                            <p class="cert-desc" data-i18n="cert-npower2-desc">
+                                Formation intensive 14 semaines : Analyse de données (Excel, Python), SQL, Cognos et gestion de projet Agile.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container text-center">
+            <h2 class="section-title" data-i18n="section-contact">Contactez-moi</h2>
+            <p class="mb-5 lead" style="color: var(--text-gray);" data-i18n="contact-desc">
+                Je suis à la recherche d'opportunités en développement web, analyse de données ou enseignement IT.
+            </p>
+            
+            <div class="row justify-content-center g-4 mb-5">
+                <div class="col-md-3 col-6">
+                    <a href="mailto:jeankeneld@gmail.com" class="custom-card text-decoration-none d-block py-3">
+                        <i class="fas fa-envelope fa-2x mb-2" style="color:var(--primary-color)"></i>
+                        <div>Email</div>
+                        <small class="text-light"></small>
+                    </a>
+                </div>
+                <div class="col-md-3 col-6">
+                    <a href="https://linkedin.com/in/djken" target="_blank" class="custom-card text-decoration-none d-block py-3">
+                        <i class="fab fa-linkedin fa-2x mb-2" style="color:var(--primary-color)"></i>
+                        <div>LinkedIn</div>
+                        <small class="text-light"></small>
+                    </a>
+                </div>
+                <div class="col-md-3 col-6">
+                    <a href="https://github.com/djken" target="_blank" class="custom-card text-decoration-none d-block py-3">
+                        <i class="fab fa-github fa-2x mb-2" style="color:var(--primary-color)"></i>
+                        <div>GitHub</div>
+                        <small class="text-light"></small>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Jean-Kénel Dessources. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS for Translation & Animations -->
+ <script>
+    // --- 1. GESTION DE LA TRADUCTION ---
+    document.addEventListener("DOMContentLoaded", function() {
+        
+        // Dictionnaire de traduction
+        const translations = {
+            fr: {
+                'nav-about': 'À Propos', 'nav-skills': 'Compétences', 'nav-exp': 'Expérience', 'nav-edu': 'Formation', 'nav-contact': 'Contact',
+                'hero-title': 'Ingénieur TI & Développeur', 'hero-subtitle': 'Spécialiste Données, Web & IA',
+                'hero-desc': 'Plus de 5 ans d\'expérience en enseignement TI, développement web et gestion de données. Passionné par l\'IA Générative et l\'innovation technologique.',
+                'btn-exp': 'Voir mon parcours', 'btn-contact': 'Me contacter',
+                'section-about': 'À propos de moi',
+                'about-title': 'Profil Professionnel',
+                'about-p1': 'Basé à Montréal, je suis un professionnel de la tech trilingue avec plus de 5 ans d\'expérience. Je combine une solide expertise technique en développement et analyse de données avec une forte capacité pédagogique, ayant formé plus de 500 étudiants.',
+                'about-p2': 'Mon parcours hybride couvre l\'administration de parcs informatiques, le développement d\'applications et l\'intelligence artificielle. Actuellement, je me spécialise en Machine Learning et IA Générative.',
+                'card-teach': 'Enseignement', 'card-teach-desc': '+5 Ans d\'expérience',
+                'card-dev': 'Développement', 'card-dev-desc': 'Full Stack Web & Desktop',
+                'card-data': 'Data & IA', 'card-data-desc': 'Python, SQL, Machine Learning',
+                'card-sys': 'Système IT', 'card-sys-desc': 'Admin Réseau & Support',
+                'section-skills': 'Compétences Techniques',
+                'skill-lang': 'Langages', 'skill-fw': 'Frameworks & Web', 'skill-ai': 'Data & IA', 'skill-tools': 'Outils & Systèmes', 'skill-soft': 'Soft Skills',
+                'section-exp': 'Expériences Professionnelles',
+                'job1-role': 'Chargé de cours', 'job1-desc': 'J\'enseigne la programmation web et les systèmes d\'exploitation à plus de 60 étudiants. Je conçois des cours pratiques en Python/Django et Windows/Linux, et j\'ai structuré plus de 35 heures de contenu interactif sur Moodle.',
+                'job2-role': 'Stagiaire Recherche (LLMs)', 'job2-desc': 'Benchmarking avancé de 10+ modèles (Google Colab, Kaggle). J\'ai exploité des datasets spécialisés pour évaluer la robustesse comportementale des LLMs et généré 500+ tâches complexes.',
+                'job3-role': 'Enseignant Programmation & Anglais', 'job3-desc': 'Accompagnement de 500+ apprenants en programmation (HTML, JS, Java, Python). Conception de cours d\'anglais et supports interactifs sur Blackboard/Moodle. Évaluation et suivi personnalisé.',
+                'job4-role': 'Assistant Base de Données', 'job4-desc': 'Gestion de BDD MS SQL Server et production de rapports académiques. J\'ai géré les données pour 50+ étudiants/session, assuré l\'intégrité des données lors des migrations et intégré les BDD aux applications web.',
+                'job5-role': 'Technicien Informatique', 'job5-desc': 'Gestion de 150+ postes et 300+ comptes Active Directory. Administration de BDD (20Go+), optimisation de requêtes et sauvegardes automatisées. Mise en place de procédures de sécurité et formation du personnel.',
+                'job6-role': 'Développeur App Web & Desktop', 'job6-desc': 'Surveillance réseau et support N1. Diagnostic matériel/logiciel et escalade des incidents critiques. Contribution à la stabilité et la continuité des services IT.',
+                'section-edu': 'Formation & Certifications', 'edu-diplomas': 'Diplômes',
+                'cert-title': 'Certifications',
+                'cert-azure-desc': "Certification validant la maîtrise des fondamentaux de l'IA, du Machine Learning et du Deep Learning. Elle couvre l'utilisation des services Azure Cognitive Services, Azure Machine Learning et Azure Bot Services.",
+                'cert-ibm-desc': "Certificat attestant de la maîtrise du cycle de vie des données. Expertise en analyse statistique, Python, SQL et visualisation interactive (Cognos, Excel) pour transformer la donnée en insights exploitables.",
+                'cert-npower-desc': "Formation en ligne réalisant des projets complets de science des données pour développer des compétences en manipulation, analyse, modélisation et communication des données.",
+                'cert-npower2-desc': "Formation intensive 14 semaines : Analyse de données (Excel, Python), SQL, Cognos et gestion de projet Agile.",
+                'section-contact': 'Contactez-moi', 'contact-desc': "Je suis à la recherche d'opportunités en développement web, analyse de données ou enseignement IT."
+            },
+            en: {
+                'nav-about': 'About', 'nav-skills': 'Skills', 'nav-exp': 'Experience', 'nav-edu': 'Education', 'nav-contact': 'Contact',
+                'hero-title': 'IT Engineer & Developer', 'hero-subtitle': 'Data, Web & AI Specialist',
+                'hero-desc': 'Over 5 years of experience in IT teaching, web development, and data management. Passionate about Generative AI and tech innovation.',
+                'btn-exp': 'View My Path', 'btn-contact': 'Contact Me',
+                'section-about': 'About Me',
+                'about-title': 'Professional Profile',
+                'about-p1': "Based in Montreal, I am a trilingual tech professional with over 5 years of teaching experience. I combine solid technical expertise in development and data analysis with strong pedagogical skills, having taught over 500 students.",
+                'about-p2': "My hybrid background covers IT park management, web application development, and artificial intelligence. Currently, I specialize in Machine Learning, Deep Learning, and Generative AI.",
+                'card-teach': 'Teaching', 'card-teach-desc': '5+ Years Experience',
+                'card-dev': 'Development', 'card-dev-desc': 'Full Stack Web & Desktop',
+                'card-data': 'Data & AI', 'card-data-desc': 'Python, SQL, Machine Learning',
+                'card-sys': 'IT System', 'card-sys-desc': 'Network Admin & Support',
+                'section-skills': 'Technical Skills',
+                'skill-lang': 'Languages', 'skill-fw': 'Frameworks & Web', 'skill-ai': 'Data & AI', 'skill-tools': 'Tools & Systems', 'skill-soft': 'Soft Skills',
+                'section-exp': 'Professional Experience',
+                'job1-role': 'Lecturer', 'job1-desc': 'I teach web programming and operating systems to 60+ students. I design practical courses in Python/Django and Windows/Linux, structuring 35+ hours of interactive content on Moodle.',
+                'job2-role': 'Research Intern (LLMs)', 'job2-desc': 'Advanced benchmarking of 10+ models (Google Colab, Kaggle). I utilized specialized datasets to evaluate LLM robustness and generated 500+ complex tasks.',
+                'job3-role': 'Programming & English Instructor', 'job3-desc': 'Supporting 500+ learners in programming (HTML, JS, Java, Python). Designing English courses and interactive materials on Blackboard/Moodle. Evaluation and personalized follow-up.',
+                'job4-role': 'Database Assistant', 'job4-desc': 'Managing MS SQL Server DBs and academic reports. I managed data for 50+ students/session, ensured integrity during migrations, and integrated DBs into web apps.',
+                'job5-role': 'IT Technician', 'job5-desc': 'Managing 150+ workstations and 300+ Active Directory accounts. Administering DBs (20GB+), query optimization, and backups. Implementing security procedures and staff training.',
+                'job6-role': 'Web & Desktop App Developer', 'job6-desc': 'Network monitoring and Tier 1 support. Hardware/software diagnosis and critical incident escalation. Contributing to IT service stability.',
+                'section-edu': 'Education & Certifications', 'edu-diplomas': 'Degrees',
+                'cert-title': 'Certifications',
+                'cert-azure-desc': "Validates a deep understanding of AI fundamentals, Machine Learning, and Deep Learning. It covers the use of Azure Cognitive Services, Azure Machine Learning, and Azure Bot Services.",
+                'cert-ibm-desc': "Demonstrates mastery of the data lifecycle. Expertise in statistical analysis, Python, SQL, and interactive visualization (Cognos, Excel) to transform data into actionable insights.",
+                'cert-npower-desc': "Online program completing full data science projects to develop skills in data manipulation, analysis, modeling, and communication.",
+                'cert-npower2-desc': "Intensive 14-week training: Data analysis (Excel, Python), SQL, Cognos, and Agile project management.",
+                'section-contact': "Contact Me", 'contact-desc': "Looking for opportunities in web development, data analysis, or IT teaching."
+            }
+        };
+
+        let currentLang = 'fr';
+
+        // Sélection du bouton
+        const langBtn = document.querySelector('.lang-btn');
+
+        // Fonction principale
+        function changeLanguage() {
+            // Inverser la langue
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            
+            // Mettre à jour le texte du bouton
+            if(langBtn) {
+                langBtn.innerText = currentLang === 'fr' ? 'EN' : 'FR';
+            }
+
+            // Mettre à jour tout le texte avec l'attribut data-i18n
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang] && translations[currentLang][key]) {
+                    el.innerText = translations[currentLang][key];
+                }
+            });
+        }
+
+        // Attacher l'événement au clic
+        if(langBtn) {
+            langBtn.addEventListener('click', changeLanguage);
+        }
+    });
+
+    // --- 2. ANIMATION AU DÉFILEMENT (Timeline) ---
+    const observerOptions = { threshold: 0.15 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
